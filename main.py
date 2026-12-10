@@ -14,7 +14,7 @@ TEXT = (
 
 def main() -> None:
     assert 1 <= len(TEXT) <= 280
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or os.environ.get("OUTPUT_DIR") or "/output"
     target = Path(output_dir)
     target.mkdir(parents=True, exist_ok=True)
     (target / "entry.txt").write_bytes(TEXT.encode("utf-8"))
